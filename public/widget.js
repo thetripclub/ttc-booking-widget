@@ -17,8 +17,9 @@
     mode: target.dataset.mode || scriptData.mode || "inline"
   };
 
-  const widgetOrigin = new URL(currentScript ? currentScript.src : window.location.href, window.location.href).origin;
-  const frameUrl = new URL("/embed.html", widgetOrigin);
+  const scriptUrl = new URL(currentScript ? currentScript.src : window.location.href, window.location.href);
+  const widgetOrigin = scriptUrl.origin;
+  const frameUrl = new URL("embed.html", scriptUrl);
   Object.entries(config).forEach(([key, value]) => {
     if (value) frameUrl.searchParams.set(key, value);
   });
