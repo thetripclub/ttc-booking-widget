@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TTC Booking</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="widget-shell">
+      <header class="widget-topbar">
+        <div class="brand-lockup">
+          <img id="brandLogo" class="brand-logo" alt="" hidden />
+          <div>
+          <p class="eyebrow" id="brandLabel">Booking widget</p>
+          <h1 id="productTitle">Loading experience</h1>
+          </div>
+        </div>
+        <select id="currencySelect" aria-label="Currency">
+          <option value="INR">INR</option>
+          <option value="EUR">EUR</option>
+          <option value="USD">USD</option>
+          <option value="AED">AED</option>
+        </select>
+      </header>
+
+      <main class="booking-layout">
+        <section class="product-panel">
+          <div class="media-strip" id="mediaStrip"></div>
+          <nav class="tabs" aria-label="Product sections">
+            <button class="tab is-active" type="button" data-tab="description">Description</button>
+            <button class="tab" type="button" data-tab="itinerary">Itinerary</button>
+            <button class="tab" type="button" data-tab="meeting">Meeting Points</button>
+          </nav>
+          <article class="tab-content" id="tabContent"></article>
+          <div class="details-grid">
+            <section>
+              <h2>What's Included</h2>
+              <ul id="includedList"></ul>
+            </section>
+            <section>
+              <h2>Exclusions</h2>
+              <ul id="excludedList"></ul>
+            </section>
+          </div>
+        </section>
+
+        <aside class="checkout-panel" aria-label="Booking controls">
+          <section class="control-section">
+            <h2>Participants</h2>
+            <div class="pax-row">
+              <div>
+                <strong>Adults</strong>
+                <span id="ageRange">Age 5 - 99</span>
+              </div>
+              <div class="stepper">
+                <button type="button" id="minusAdults" aria-label="Decrease adults">-</button>
+                <output id="adultOutput">1</output>
+                <button type="button" id="plusAdults" aria-label="Increase adults">+</button>
+              </div>
+            </div>
+            <div class="pax-row secondary-pax">
+              <div>
+                <strong>Children</strong>
+                <span>Package child rate applies</span>
+              </div>
+              <div class="stepper">
+                <button type="button" id="minusChildren" aria-label="Decrease children">-</button>
+                <output id="childOutput">0</output>
+                <button type="button" id="plusChildren" aria-label="Increase children">+</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="control-section" id="packageSection">
+            <label class="field-label" for="packageSelect">Package</label>
+            <select id="packageSelect" class="wide-select"></select>
+          </section>
+
+          <section class="control-section">
+            <h2 id="dateTitle">Choose a date</h2>
+            <div class="date-row" id="dateRow"></div>
+          </section>
+
+          <section class="control-section">
+            <h2>Choose a time</h2>
+            <div class="time-grid" id="timeGrid"></div>
+          </section>
+
+          <section class="fare-card">
+            <div class="selected-pill">Selected</div>
+            <div class="fare-head">
+              <strong id="packageName">Private Tour</strong>
+              <strong id="farePrice">-</strong>
+            </div>
+            <ul class="fare-notes">
+              <li>Optional extras available at checkout</li>
+              <li id="capacityNote">Can be booked for up to 7 per booking</li>
+              <li id="cancelNote">Cancellation policy applies</li>
+            </ul>
+          </section>
+
+          <section class="summary-card">
+            <h2>Booking Summary</h2>
+            <div class="ticket">
+              <div>
+                <strong id="summaryProduct">Experience</strong>
+                <span id="summaryDate">Select date and time</span>
+              </div>
+              <strong id="summaryTime">--:--</strong>
+            </div>
+            <div class="total-row">
+              <span>Total</span>
+              <strong id="summaryTotal">-</strong>
+            </div>
+          </section>
+
+          <button class="checkout-button" type="button" id="checkoutButton">Checkout</button>
+          <section class="checkout-form" id="checkoutForm" hidden>
+            <h2>Traveller Details</h2>
+            <div class="form-grid">
+              <label>
+                <span>First name</span>
+                <input id="firstName" autocomplete="given-name" required />
+              </label>
+              <label>
+                <span>Last name</span>
+                <input id="lastName" autocomplete="family-name" />
+              </label>
+              <label class="form-span">
+                <span>Email</span>
+                <input id="email" type="email" autocomplete="email" required />
+              </label>
+              <label class="form-span">
+                <span>Phone</span>
+                <input id="phone" type="tel" autocomplete="tel" />
+              </label>
+            </div>
+            <label class="terms-row">
+              <input id="termsAccepted" type="checkbox" />
+              <span>I agree to the booking and cancellation terms.</span>
+            </label>
+            <p class="form-error" id="formError" role="alert"></p>
+            <button class="checkout-button" type="button" id="reserveButton">Reserve and pay</button>
+          </section>
+
+          <section class="payment-panel" id="stripePaymentPanel" hidden>
+            <h2>Payment</h2>
+            <div id="stripePaymentElement"></div>
+            <p class="form-error" id="paymentError" role="alert"></p>
+            <button class="checkout-button" type="button" id="stripePayButton">Pay securely</button>
+          </section>
+
+          <section class="success-panel" id="successPanel" hidden>
+            <span class="success-mark">✓</span>
+            <h2>Booking confirmed</h2>
+            <p id="successMessage"></p>
+          </section>
+          <p class="powered">Powered by <strong>TTC Booking</strong></p>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/embed-app.js"></script>
+  </body>
+</html>
